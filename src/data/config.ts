@@ -69,7 +69,7 @@ export const config = {
       photo: '/photos/1798078333565_61621072242103591_7944945421585556415_2c956d43bc186dc0b5c256a797e3ae20.jpg',
       date: '24 · 10 · 2022',
       story:
-        'Hôm đó trời se lạnh. Anh chưa biết rằng một cuộc gặp tình cờ lại trở thành khởi đầu của mọi điều đẹp đẽ. Hãy thay đoạn này bằng câu chuyện thật của hai bạn.',
+        'Ngày đầu tiên anh nói ra lời yêu em, anh đã biết rằng mình muốn cùng em đi hết quãng đường phía trước. Cảm ơn em vì đã đến bên anh, vì đã ở lại, và luôn luôn song hành cùng anh',
     },
 
     memories: {

@@ -6,7 +6,7 @@ import { Heart, Holly } from '../../Stickers'
 export function LittleThings() {
   const { heading, notes } = config.diary.littleThings
   return (
-    <PageShell side="right">
+    <PageShell side="left">
       <PageTitle sub="Những điều nhỏ bé">{heading}</PageTitle>
       <ul className="m-0 list-none p-0" style={{ display: 'flex', flexDirection: 'column', gap: '3.4cqw' }}>
         {notes.map((n, i) => (

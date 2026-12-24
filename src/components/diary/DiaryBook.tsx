@@ -5,12 +5,12 @@ import { useAudio } from '../../hooks/useAudio'
 import { Lightbox, type LightboxItem } from '../Lightbox'
 import { BackCover, Dedication, FrontCover } from './pages/CoverPages'
 import { FirstChapterPhoto, FirstChapterStory } from './pages/FirstChapterPages'
-import { MemoriesA, MemoriesB } from './pages/MemoriesPages'
+import { MemoriesPage } from './pages/MemoriesPages'
 import { AdventurePhotos, AdventureTicket } from './pages/AdventuresPages'
 import { LittleThings } from './pages/LittleThingsPage'
 import { SpecialMoments } from './pages/SpecialMomentsPage'
 import { ChristmasPage } from './pages/ChristmasPage'
-import { FinalLetterPage, FinalSignaturePage } from './pages/FinalPages'
+import { FinalPage } from './pages/FinalPages'
 
 interface PageDef { key: string; hard?: boolean; node: ReactNode }
 
@@ -37,15 +37,13 @@ export function DiaryBook() {
     { key: 'dedication', node: <Dedication /> },
     { key: 'first-photo', node: <FirstChapterPhoto onOpen={open} /> },
     { key: 'first-story', node: <FirstChapterStory /> },
-    { key: 'memories-a', node: <MemoriesA onOpen={open} /> },
-    { key: 'memories-b', node: <MemoriesB onOpen={open} /> },
+    { key: 'memories', node: <MemoriesPage onOpen={open} /> },
     { key: 'adventure-photos', node: <AdventurePhotos onOpen={open} /> },
     { key: 'adventure-ticket', node: <AdventureTicket /> },
     { key: 'little-things', node: <LittleThings /> },
     { key: 'special', node: <SpecialMoments onOpen={open} /> },
     { key: 'christmas', node: <ChristmasPage onOpen={open} /> },
-    { key: 'final-letter', node: <FinalLetterPage /> },
-    { key: 'final-signature', node: <FinalSignaturePage /> },
+    { key: 'final', node: <FinalPage /> },
     { key: 'back', hard: true, node: <BackCover /> },
   ], [open])
 

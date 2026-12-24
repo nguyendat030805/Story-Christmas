@@ -7,7 +7,7 @@ import { Pine, Bell, Star, Candy, Snowflake } from '../../Stickers'
 export function ChristmasPage({ onOpen }: { onOpen: (src: string, cap: string) => void }) {
   const c = config.diary.christmas
   return (
-    <PageShell side="right">
+    <PageShell side="left">
       <Star size="5cqw" className="absolute twinkle" style={{ right: '10cqw', top: '7cqw' }} />
       <PageTitle sub="Mùa của những điều ước">{c.heading}</PageTitle>
       <div className="relative mx-auto bg-snow shadow-[0_5px_12px_rgba(60,35,10,.25)]" style={{ width: '70%', padding: '2.4cqw', transform: 'rotate(1.5deg)' }}>

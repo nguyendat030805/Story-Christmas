@@ -91,5 +91,16 @@ body {
 /* Để page-flip không coi click lên ảnh là thao tác lật trang */
 .diary-page button * { pointer-events: none; }
 
+/* Ẩn hoàn toàn điều khiển video mặc định trên iOS/Android cho video nền */
+.bg-video::-webkit-media-controls,
+.bg-video::-webkit-media-controls-enclosure,
+.bg-video::-webkit-media-controls-panel,
+.bg-video::-webkit-media-controls-start-playback-button {
+  display: none !important;
+  -webkit-appearance: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
 @keyframes inkIn { from { opacity: 0; } to { opacity: 1; } }
 .ink-word { display: inline-block; white-space: pre; opacity: 0; animation: inkIn .45s ease-out forwards; }

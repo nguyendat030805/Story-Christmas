@@ -8,7 +8,7 @@ type Open = (src: string, cap: string) => void
 export function AdventurePhotos({ onOpen }: { onOpen: Open }) {
   const { heading, items } = config.diary.adventures
   return (
-    <PageShell side="right">
+    <PageShell side="left">
       <PageTitle sub="Những nơi mình đã đi qua">{heading}</PageTitle>
       <div className="flex flex-col" style={{ gap: '5cqw' }}>
         {items.map((a, i) => (
@@ -32,7 +32,7 @@ export function AdventurePhotos({ onOpen }: { onOpen: Open }) {
 export function AdventureTicket() {
   const { ticket, items } = config.diary.adventures
   return (
-    <PageShell side="left">
+    <PageShell side="right">
       <div style={{ height: '5cqw' }} />
       {/* Vé kỷ niệm */}
       <div className="relative mx-auto text-[#f6ecd9]" style={{ width: '88%', padding: '4cqw 5cqw', background: 'linear-gradient(135deg,#6d1a2b,#4a1120)', borderRadius: '1.6cqw', transform: 'rotate(-2deg)', boxShadow: '0 6px 14px rgba(40,10,10,.35)' }}>

@@ -19,44 +19,72 @@ export function NightBackdrop() {
     const video = videoRef.current
     if (!video || !config.backgroundVideo.src) return
 
+    // Ép các thuộc tính inline/muted ở cấp DOM để trình duyệt mobile không bật player toàn màn hình
+    video.muted = true
+    video.defaultMuted = true
+    video.playsInline = true
+    video.disablePictureInPicture = true
+    video.disableRemotePlayback = true
+    video.setAttribute('muted', '')
+    video.setAttribute('playsinline', '')
+    video.setAttribute('webkit-playsinline', 'true')
+    video.setAttribute('x5-playsinline', 'true')
+    video.setAttribute('x5-video-player-type', 'h5')
+
     let playPending = false
     const playVideo = () => {
-      if (playPending || !video.paused) return
+      if (playPending || !video.paused || document.visibilityState === 'hidden') return
       playPending = true
       void video.play()
         .catch((error: unknown) => {
-          if (!(error instanceof DOMException && error.name === 'NotAllowedError')) {
+          if (!(error instanceof DOMException && (error.name === 'NotAllowedError' || error.name === 'AbortError'))) {
             console.error('Không thể phát video nền:', error)
           }
         })
         .finally(() => { playPending = false })
     }
     const resumeVideo = () => {
-      if (video.paused) playVideo()
+      if (video.paused && document.visibilityState !== 'hidden') playVideo()
     }
 
     playVideo()
+    video.addEventListener('loadeddata', resumeVideo)
+    video.addEventListener('canplay', resumeVideo)
+    video.addEventListener('pause', resumeVideo)
+    document.addEventListener('visibilitychange', resumeVideo)
     window.addEventListener('pointerdown', resumeVideo, { passive: true })
     window.addEventListener('touchstart', resumeVideo, { passive: true })
 
     return () => {
+      video.removeEventListener('loadeddata', resumeVideo)
+      video.removeEventListener('canplay', resumeVideo)
+      video.removeEventListener('pause', resumeVideo)
+      document.removeEventListener('visibilitychange', resumeVideo)
       window.removeEventListener('pointerdown', resumeVideo)
       window.removeEventListener('touchstart', resumeVideo)
     }
   }, [])
 
   return (
-    <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden>
+    <div
+      className="pointer-events-none fixed inset-0 z-0 select-none overflow-hidden"
+      style={{ pointerEvents: 'none', touchAction: 'none', transform: 'translateZ(0)' }}
+      aria-hidden
+    >
       {config.backgroundVideo.src && (
         <video
           ref={videoRef}
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover"
-          style={{ pointerEvents: 'none' }}
+          className="bg-video pointer-events-none absolute inset-0 h-full w-full select-none object-cover"
+          style={{ pointerEvents: 'none', touchAction: 'none', WebkitTouchCallout: 'none', WebkitUserSelect: 'none' }}
           src={config.backgroundVideo.src}
           autoPlay
           loop
           muted
           playsInline
+          controls={false}
+          disablePictureInPicture
+          disableRemotePlayback
+          tabIndex={-1}
           preload="auto"
         />
       )}

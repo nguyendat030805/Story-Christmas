@@ -7,7 +7,7 @@ type Open = (src: string, cap: string) => void
 export function SpecialMoments({ onOpen }: { onOpen: Open }) {
   const { heading, hint, items } = config.diary.specialMoments
   return (
-    <PageShell side="left">
+    <PageShell side="right">
       <PageTitle sub={hint}>{heading}</PageTitle>
       <div className="flex flex-col" style={{ gap: '3.6cqw' }}>
         {items.map((m) => (

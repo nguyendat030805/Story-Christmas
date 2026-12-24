@@ -41,7 +41,7 @@ export const config = {
 
   /** Nhạc nền: đặt file mp3 vào public/audio/ rồi điền đường dẫn. Để "" nếu chưa có. */
   music: {
-    src: '/public/audio/I Love You.mp3',
+    src: '/audio/I%20Love%20You.mp3',
     volume: 0.4,
   },
 

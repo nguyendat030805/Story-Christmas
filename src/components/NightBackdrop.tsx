@@ -36,11 +36,34 @@ export function NightBackdrop() {
 
     const video = getBackgroundVideo()
     videoHostRef.current.appendChild(video)
-    void video.play().catch(() => {})
+    let playPending = false
+    const playVideo = () => {
+      if (playPending || !video.paused) return
+      playPending = true
+      void video.play()
+        .catch((error: unknown) => {
+          if (!(error instanceof DOMException && error.name === 'NotAllowedError')) {
+            console.error('Không thể phát video nền:', error)
+          }
+        })
+        .finally(() => { playPending = false })
+    }
+    const resumeVideo = () => {
+      if (video.paused) playVideo()
+    }
+
+    playVideo()
+    window.addEventListener('pointerdown', resumeVideo, { passive: true })
+    window.addEventListener('touchstart', resumeVideo, { passive: true })
+
+    return () => {
+      window.removeEventListener('pointerdown', resumeVideo)
+      window.removeEventListener('touchstart', resumeVideo)
+    }
   }, [])
 
   return (
-    <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden>
+    <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden>
       <div ref={videoHostRef} className="absolute inset-0" />
       <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(5,18,12,.38) 0%, rgba(5,18,12,.58) 100%)' }} />
       <motion.div className="absolute inset-[-8%]" style={{ y: skyShift, background: 'radial-gradient(ellipse at 50% 0%, rgba(28,74,55,.38) 0%, rgba(15,43,32,.48) 45%, rgba(7,20,14,.68) 100%)' }} />

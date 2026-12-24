@@ -30,7 +30,7 @@ export default function App() {
         {!started && <WelcomeSection key={`welcome-${round}`} onStart={() => setStarted(true)} />}
       </AnimatePresence>
       {started && (
-        <motion.main key={round} initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.4, ease: 'easeOut' }}>
+        <motion.main className="relative z-10" key={round} initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.4, ease: 'easeOut' }}>
           <CounterSection />
           <DiarySection />
           <GiftSection />

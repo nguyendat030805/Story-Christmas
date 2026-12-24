@@ -91,5 +91,5 @@ body {
 /* Để page-flip không coi click lên ảnh là thao tác lật trang */
 .diary-page button * { pointer-events: none; }
 
-@keyframes inkIn { from { opacity: 0; filter: blur(3px); transform: translateY(2px); } to { opacity: 1; filter: none; transform: none; } }
+@keyframes inkIn { from { opacity: 0; } to { opacity: 1; } }
 .ink-word { display: inline-block; white-space: pre; opacity: 0; animation: inkIn .45s ease-out forwards; }
